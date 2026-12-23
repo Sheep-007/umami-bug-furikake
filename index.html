@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e7dfca">
+<title>UMAMI BUG — Roasted Cricket Furikake</title>
+<style>
+:root{--ink:#202d22;--green:#20392d;--cream:#f3e9cc;--orange:#d66c36;--gold:#c5a56f;--jarW:364px;--jarH:643px}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 24%,#fff9ec 0,#ebe3d0 48%,#c4baa0 100%);min-height:100svh}
+button{font:inherit}.stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px 26px;overflow:hidden}
+.packages{display:flex;align-items:center;justify-content:center;gap:clamp(50px,9vw,135px);width:100%;perspective:1200px}
+.package{width:var(--jarW);height:var(--jarH);position:relative;flex:none;filter:drop-shadow(12px 19px 18px #433b2833);isolation:isolate;outline:none;transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .35s}
+.package:focus-visible{outline:3px solid #a0562a;outline-offset:12px;border-radius:22px}
+.jar-shadow{position:absolute;bottom:-15px;width:98%;height:35px;left:1%;background:radial-gradient(ellipse,#44372160 0,transparent 70%);filter:blur(7px);z-index:-2}
+.lid{position:absolute;top:4px;left:1.5%;width:97%;height:83px;border-radius:49% 49% 10% 10% / 20% 20% 12% 12%;background:linear-gradient(90deg,#111a14,#4c5343 13%,#2e372d 28%,#142218 63%,#151912 94%);border-bottom:5px solid #080d09;z-index:5;box-shadow:inset 0 -4px 0 #ffffff16,0 4px 5px #1118}
+.lid:before{content:"";position:absolute;inset:15px 0 7px;border-radius:7%;background:repeating-linear-gradient(90deg,transparent 0 5px,#030a0660 5px 7px,#e3e7c91b 7px 8px)}
+.lid:after{content:"";position:absolute;top:-3px;left:1%;width:98%;height:26px;border-radius:50%;background:linear-gradient(160deg,#5c6451,#202b22 55%,#101b13);border:1px solid #68705c;box-shadow:inset 0 2px 3px #ffffff27}
+.glass{position:absolute;top:69px;bottom:0;left:0;width:100%;border-radius:12% 12% 14% 14% / 8% 8% 6% 6%;overflow:hidden;background:linear-gradient(90deg,#575e47 0,#d6cbb2 7%,#8b845d 12%,#68583b 88%,#a6a185 94%,#4d533c 100%);border:1px solid #8d9175;box-shadow:inset 0 0 12px #483c259c,inset 0 -11px 0 #cdd4b66b}
+.glass canvas{position:absolute;inset:0;width:100%;height:100%}
+.glass:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(90deg,#090e0a40 0%,#ececbd3d 3%,#fff9db61 6%,transparent 11%,transparent 86%,#eaf1c251 94%,#10200950 100%);border-radius:inherit;box-shadow:inset 0 -10px 3px #e4e8cc45}
+.label{position:absolute;z-index:3;top:111px;left:0;width:100%;height:486px;overflow:hidden;box-shadow:0 2px 5px #39311c65,inset 0 0 20px #191a1420;isolation:isolate}
+.label:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,transparent 8%,transparent 90%,#0003);z-index:9}
+.front{background:var(--cream);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--green)}
+.front-top{padding:14px 15px 8px;width:100%;background:var(--green);color:#f8ebc9;display:flex;align-items:center;justify-content:center;gap:10px}
+.front-top .kanji{font-size:13px;letter-spacing:3px;color:#d4bb89}.line{width:31px;height:1px;background:#d4bb89}
+.brand{font-family:Georgia,serif;font-size:57px;letter-spacing:-5px;line-height:.86;font-weight:bold;margin:15px 0 5px;text-transform:uppercase}.brand span{color:var(--orange)}.brand-dot{font-size:16px;vertical-align:top;letter-spacing:0}
+.tagline{font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase;margin:5px 0 12px}
+.rule{height:1px;background:#a18d64;width:77%}
+.product{font-size:17px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:12px 0 1px}
+.furi{font-family:Georgia,serif;font-size:43px;line-height:1;letter-spacing:-2px;font-weight:normal;margin:0}
+.species{font-size:11px;margin:7px 0 0;letter-spacing:.35px}
+.food-art{width:100%;height:145px;display:block;margin:0;object-fit:contain}
+.front-footer{background:var(--green);color:#f8ebc9;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;border-top:3px solid var(--orange);padding:8px}
+.benefit{font-family:Georgia,serif;font-size:17px;margin:0 0 5px}
+.footerline{display:flex;justify-content:space-between;align-items:end;padding:0 11px;font-size:10px;letter-spacing:.7px;text-transform:uppercase}.footerline strong{font-size:16px}
+.back{background:#f8f0db;padding:11px 22px 10px;color:#243227;font-size:10.5px;line-height:1.24;display:flex;flex-direction:column;gap:6px}
+.back-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #304332;padding-bottom:6px}.small-brand{font-family:Georgia,serif;font-weight:bold;font-size:24px;letter-spacing:-1.8px;line-height:1}.small-brand span{color:var(--orange)}.small-product{text-align:right;font-weight:700;font-size:9px;letter-spacing:.5px;line-height:1.1;text-transform:uppercase}
+.back p{margin:0}.back b{font-weight:800}.back h2{font-family:Georgia,serif;font-size:15px;line-height:1.06;margin:0 0 2px;font-weight:normal}.description{font-size:10.7px}.ingredients{font-size:10.4px}.allergies{background:#e6d6ad;padding:4px 6px;border-left:3px solid #b85f31;font-size:10px}
+.nutrition{border:1px solid #26362b;padding:4px 6px;font-size:10px;line-height:1.1}.nutrition h3{font-size:16px;margin:0 0 2px;font-weight:900;letter-spacing:-.5px}.nutrition .serving{padding-bottom:3px;border-bottom:4px solid #26362b}.nutri-head,.nutri-row{display:grid;grid-template-columns:1fr 64px 64px;gap:4px;align-items:center}.nutri-head{font-size:9px;font-weight:bold;text-align:right;padding:3px 0}.nutri-row{padding:2px 0;border-top:1px solid #3543357c}.nutri-row b{font-weight:700}.nutri-row span:not(:first-child){text-align:right}.nutri-row.energy{border-top:2px solid #26362b;font-weight:800}.estimate{font-size:8.5px;color:#54634f;margin-top:3px!important}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px;font-size:9px}.details p{margin:0}.bottom{display:flex;align-items:end;justify-content:space-between;gap:7px;margin-top:auto}.maker{font-size:8.8px;line-height:1.2}.barcode{width:105px;height:32px;flex:none;display:block}.bottom-note{font-size:8px;letter-spacing:.2px}
+.controls{display:flex;justify-content:center;align-items:center;gap:5px;border:1px solid #73694d45;border-radius:40px;background:#f7f1e0ab;padding:5px;margin-top:45px;box-shadow:0 5px 25px #4e483617;backdrop-filter:blur(12px)}
+.controls button{border:0;background:transparent;color:#445144;min-width:45px;padding:9px 13px;border-radius:28px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.controls button[aria-pressed="true"]{background:#20392d;color:#fff5da}.controls button:hover:not([aria-pressed="true"]){background:#dcdac8}.controls button:focus-visible{outline:2px solid #ad682f;outline-offset:2px}.controls .icon{height:15px;width:15px;display:inline-block;border:1.5px solid currentColor;border-radius:3px;position:relative}.controls .icon:after{content:"";position:absolute;left:2px;right:2px;top:4px;height:1px;background:currentColor;box-shadow:0 3px 0 currentColor}.controls .double{width:20px;border:none}.controls .double:before,.controls .double:after{content:"";position:absolute;width:8px;height:13px;top:0;left:0;border:1.4px solid currentColor;border-radius:2px;background:none;box-shadow:none}.controls .double:after{left:11px}
+.stage[data-view="front"] .back-package,.stage[data-view="back"] .front-package{display:none}.stage[data-view="front"] .package,.stage[data-view="back"] .package{transform:scale(1.12)}
+@media(max-width:850px){.packages{gap:25px}.stage{padding:24px 12px}.stage[data-view="both"] .package{zoom:.86}}
+@media(max-width:650px){.stage{min-height:100svh;justify-content:flex-start;padding:22px 10px}.packages{flex-direction:column;gap:30px}.stage[data-view="both"] .package{zoom:1}.stage[data-view="front"] .package,.stage[data-view="back"] .package{transform:none}.controls{position:sticky;bottom:10px;margin-top:28px;z-index:20}.package{max-width:100%}}
+@media(max-width:380px){.package,.stage[data-view="both"] .package{zoom:.87}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}.stage{min-height:auto;padding:0}.controls{display:none}.packages{gap:25px}.package{display:block!important;transform:none!important;filter:none}.jar-shadow{display:none}}
+</style>
+</head>
+<body>
+<main class="stage" data-view="both" aria-label="Interactive packaging">
+<div class="packages">
+<article class="package front-package" aria-label="Front of jar">
+<div class="jar-shadow"></div><div class="lid"></div><div class="glass"><canvas class="grain" width="364" height="527"></canvas></div>
+<div class="label front">
+<div class="front-top"><span class="line"></span><span class="kanji" lang="ja">旨味 ・ ふりかけ</span><span class="line"></span></div>
+<div class="brand">UMAMI<span>BUG</span><sup class="brand-dot">✦</sup></div>
+<div class="tagline">Small insects. Big umami.</div><div class="rule"></div>
+<div class="product">Roasted cricket</div><div class="furi">Furikake</div>
+<div class="species">House cricket · <i>Acheta domesticus</i></div>
+<canvas class="food-art" width="728" height="256" aria-label="Illustration of a rice bowl with furikake"></canvas>
+<div class="front-footer"><p class="benefit">Toasted crunch. Deep, savory flavor.</p><div class="footerline"><span>Rice seasoning<br>Sesame · Nori</span><strong>50 g</strong></div></div>
+</div>
+</article>
+<article class="package back-package" aria-label="Back of jar">
+<div class="jar-shadow"></div><div class="lid"></div><div class="glass"><canvas class="grain" width="364" height="527"></canvas></div>
+<div class="label back">
+<div class="back-head"><div class="small-brand">UMAMI<span>BUG</span></div><div class="small-product">Roasted cricket<br>furikake</div></div>
+<div class="description"><h2>A little crunch goes a long way.</h2><p>Roasted house crickets add a naturally nutty, savory note and protein to our sesame and nori rice seasoning.</p></div>
+<p class="ingredients"><b>Ingredients:</b> Roasted house cricket powder (<i>Acheta domesticus</i>) 35%, white sesame, black sesame, dried nori, shiitake mushroom powder, sea salt, sugar.</p>
+<p class="allergies"><b>Allergen information:</b> Contains insects and sesame. People allergic to crustaceans, molluscs or dust mites may also react to crickets.</p>
+<div class="nutrition"><h3>Nutrition Information</h3><div class="serving">Serving size 5 g · 10 servings per container</div><div class="nutri-head"><span></span><span>Per 5 g</span><span>Per 100 g</span></div>
+<div class="nutri-row energy"><b>Energy</b><span>23 kcal</span><span>460 kcal</span></div>
+<div class="nutri-row"><b>Protein</b><span>1.6 g</span><span>32 g</span></div>
+<div class="nutri-row"><b>Total fat</b><span>1.3 g</span><span>26 g</span></div>
+<div class="nutri-row"><span>Saturated fat</span><span>0.2 g</span><span>4 g</span></div>
+<div class="nutri-row"><b>Carbohydrate</b><span>1.1 g</span><span>22 g</span></div>
+<div class="nutri-row"><span>Total sugars</span><span>0.2 g</span><span>4 g</span></div>
+<div class="nutri-row"><b>Sodium</b><span>100 mg</span><span>2,000 mg</span></div>
+<p class="estimate">Illustrative values for a fictional product; not laboratory-tested.</p>
+</div>
+<div class="details"><p><b>Serving suggestion</b><br>Sprinkle over rice, noodles or vegetables.</p><p><b>Storage</b><br>Keep sealed in a cool, dry place. Avoid moisture.</p></div>
+<div class="bottom"><div class="maker"><b>UMAMI BUG Foods</b><br>Fictional food brand · Concept package<br>Batch: UB-001 · Best before: 2027.12<br><span class="bottom-note">Not for retail sale · Net 50 g</span></div><canvas class="barcode" width="210" height="64" aria-label="Illustrative barcode"></canvas></div>
+</div>
+</article>
+</div>
+<nav class="controls" aria-label="Package views">
+<button data-view="front" aria-pressed="false"><span class="icon" aria-hidden="true"></span>Front</button>
+<button data-view="both" aria-pressed="true"><span class="icon double" aria-hidden="true"></span>Both</button>
+<button data-view="back" aria-pressed="false"><span class="icon" aria-hidden="true"></span>Back</button>
+</nav>
+</main>
+<script>
+const stage=document.querySelector('.stage'), buttons=[...document.querySelectorAll('.controls button')];
+function setView(view){stage.dataset.view=view;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));}
+buttons.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+if(matchMedia('(max-width:650px)').matches)setView('front');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setView('front');if(e.key==='ArrowRight')setView('back');if(e.key==='Escape')setView('both')});
+function rand(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+document.querySelectorAll('.grain').forEach((c,i)=>{const x=c.getContext('2d'),r=rand(8361+i*32),w=c.width,h=c.height;const grad=x.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#54432d');grad.addColorStop(.14,'#ac9864');grad.addColorStop(.5,'#b29a5f');grad.addColorStop(1,'#594e32');x.fillStyle=grad;x.fillRect(0,0,w,h);const colors=['#5c4226','#7a5b30','#b09652','#d1bb7f','#a68c4e','#35452c','#465437','#dec99a','#f3dc9e','#322b1c'];for(let n=0;n<24000;n++){let a=r()*w,b=r()*h,s=r()*3+.3;x.fillStyle=colors[Math.floor(r()*colors.length)];x.globalAlpha=.45+r()*.55;x.beginPath();x.ellipse(a,b,s*(1.2+r()),s*.45,r()*Math.PI,0,Math.PI*2);x.fill()} x.globalAlpha=1;});
+const art=document.querySelector('.food-art'),a=art.getContext('2d'),r=rand(80);
+a.scale(2,2);a.save();a.translate(182,68);
+a.lineWidth=.7;a.strokeStyle='#ba8f52';for(let j=0;j<3;j++){a.beginPath();a.ellipse(0,0,64+j*10,56+j*10,0,Math.PI,Math.PI*2);a.stroke()}
+a.fillStyle='#d9c8a2';a.beginPath();a.ellipse(0,42,77,10,0,0,Math.PI*2);a.fill();
+a.fillStyle='#243b2b';a.beginPath();a.moveTo(-78,-5);a.bezierCurveTo(-69,32,-42,48,0,48);a.bezierCurveTo(42,48,69,32,78,-5);a.closePath();a.fill();
+a.strokeStyle='#e1c38a';a.lineWidth=2;a.beginPath();a.moveTo(-64,14);a.quadraticCurveTo(0,34,64,14);a.stroke();
+a.fillStyle='#eadfbb';a.beginPath();a.ellipse(0,-7,78,23,0,0,Math.PI*2);a.fill();
+a.fillStyle='#fdf8e7';a.beginPath();a.ellipse(0,-11,68,20,0,0,Math.PI*2);a.fill();
+for(let n=0;n<290;n++){let t=r()*Math.PI*2,u=Math.sqrt(r()),px=Math.cos(t)*65*u,py=-11+Math.sin(t)*18*u;a.fillStyle=['#f5ecd0','#fff9e9','#e1d1ae','#fcf5e0'][n%4];a.beginPath();a.ellipse(px,py,2.8,1.5,r()*Math.PI,0,Math.PI*2);a.fill()}
+for(let n=0;n<140;n++){let t=r()*Math.PI*2,u=Math.sqrt(r()),px=Math.cos(t)*43*u,py=-12+Math.sin(t)*12*u;a.fillStyle=['#3c4a2b','#7b532a','#bd9847','#292b20','#e0ba62'][n%5];a.beginPath();a.ellipse(px,py,1.9,.8,r()*Math.PI,0,Math.PI*2);a.fill()}
+a.strokeStyle='#bb8f55';a.lineWidth=1.3;for(let j=-1;j<=1;j++){a.beginPath();a.moveTo(j*11,-36);a.bezierCurveTo(j*11+12,-45,j*11-8,-49,j*11+4,-59);a.stroke()}
+a.fillStyle='#b2643a';a.font='bold 11px Georgia';a.textAlign='center';a.fillText('香',-117,4);a.fillText('旨',117,4);a.strokeStyle='#b2643a';for(const px of [-117,117]){a.beginPath();a.arc(px,0,13,0,Math.PI*2);a.stroke()}a.restore();
+const b=document.querySelector('.barcode').getContext('2d');b.fillStyle='#f8f0db';b.fillRect(0,0,210,64);b.fillStyle='#223529';let pos=5,br=rand(55);while(pos<205){let w=1+Math.floor(br()*4);b.fillRect(pos,0,w,47);pos+=w+1+Math.floor(br()*3)}b.font='12px monospace';b.textAlign='center';b.fillText('0 00000 00001 0',105,61);
+</script></body></html>
