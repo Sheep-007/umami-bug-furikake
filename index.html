@@ -65,7 +65,8 @@
 .top-plane canvas{width:100%;height:100%;display:block}
 .bottom-plane{top:643px;transform:translateY(-50%) rotateX(-90deg);background:linear-gradient(130deg,#787955,#d9d1ac,#63684d)}
 .cap{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(0);transition:transform .75s cubic-bezier(.19,1,.22,1),opacity .5s;pointer-events:none}
-.stage[data-open="true"] .cap{transform:translateY(-105px) rotateZ(-8deg)}
+.stage[data-open="true"] .cap{transform:translateY(-90px) rotateZ(-8deg)}
+.stage[data-mode="inspect"][data-open="true"] .model{transform:scale(var(--size)) rotateX(-24deg) rotateY(var(--yaw))}
 .cap-panel{height:78px;top:-1px;background:linear-gradient(180deg,#435244 0%,#1b2a20 12%,#253c2b 63%,#09130d 100%);border-bottom:6px solid #070f09;box-shadow:inset 0 3px 2px #aab29627}
 .cap-panel:before{content:"";position:absolute;inset:9px 0 6px;background:repeating-linear-gradient(90deg,#040c0542 0 2px,#d0d7b523 2px 3px,transparent 3px 6px)}
 .cap-panel.cap-main{width:364px;left:0;transform:rotateY(var(--a)) translateZ(116px)}
@@ -85,7 +86,7 @@
 .particle{position:absolute;inset:0;pointer-events:none;z-index:8;display:none}
 .stage[data-mode="sprinkle"] .demo,.stage[data-mode="sprinkle"] .particle{display:block}
 .stage[data-mode="sprinkle"] .plinth{opacity:0}
-.stage[data-mode="sprinkle"] .model-zone{transform:translate(-22%,-15%)}
+.stage[data-mode="sprinkle"] .model-zone{transform:translate(-14%,-15%)}
 .stage[data-mode="sprinkle"] .model{transform:scale(.69) rotateZ(105deg) rotateY(0deg) rotateX(-10deg)}
 .stage[data-mode="sprinkle"] .cap{transform:translateY(-115px);opacity:0}
 .stage[data-mode="sprinkle"] .model-zone{cursor:default}
